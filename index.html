@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>할 일 목록</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app-header">
+        <div class="month-header">
+          <button id="prev-month" class="month-nav-btn">‹</button>
+          <h1 id="month-label">달력</h1>
+          <button id="next-month" class="month-nav-btn">›</button>
+        </div>
+        <p class="subtitle">날짜를 눌러 할 일을 추가해 보세요.</p>
+      </header>
+
+      <section class="calendar-section">
+        <div class="month-weekdays">
+          <span>일</span>
+          <span>월</span>
+          <span>화</span>
+          <span>수</span>
+          <span>목</span>
+          <span>금</span>
+          <span>토</span>
+        </div>
+        <div id="calendar-grid" class="calendar-grid"></div>
+      </section>
+
+      <section class="day-section">
+        <div class="day-header">
+          <div id="selected-date-label" class="selected-date-label"></div>
+        </div>
+
+        <div class="day-input-row">
+          <input
+            id="todo-input"
+            type="text"
+            placeholder="해야 할 일을 입력하세요"
+            autocomplete="off"
+          />
+          <button id="add-btn">추가</button>
+        </div>
+
+        <div class="time-blocks-wrapper">
+          <div class="time-blocks-label">소요 시간 블럭을 선택하세요</div>
+          <div id="time-blocks" class="time-blocks"></div>
+        </div>
+
+        <div id="day-todo-list" class="day-todo-list"></div>
+        <p id="empty-state" class="empty-state">아직 등록된 할 일이 없습니다.</p>
+      </section>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
+
